@@ -19,20 +19,20 @@ function Chat({ currentUser, chatUser, setChatUser }) {
     chatUser && [currentUser, chatUser].sort().join("_");
 
   // real-time messages
-  useEffect(() => {
-    if (!chatUser) return;
+useEffect(() => {
+  if (!chatUser) return;
 
-    const q = query(
-      collection(db, "chats", chatId, "messages"),
-      orderBy("createdAt")
-    );
+  const q = query(
+    collection(db, "chats", chatId, "messages"),
+    orderBy("createdAt")
+  );
 
-    const unsub = onSnapshot(q, (snap) => {
-      setMessages(snap.docs.map((doc) => doc.data()));
-    });
+  const unsubscribe = onSnapshot(q, (snapshot) => {
+    setMessages(snapshot.docs.map((doc) => doc.data()));
+  });
 
-    return () => unsub();
-  }, [chatUser]);
+  return () => unsubscribe();
+}, [chatUser, chatId]); // ✅ FIX
 
   // auto scroll
   useEffect(() => {
